@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — Anaya Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1b1a;
+    --stone:#e9e8e6;
+    --card:#f6f6f4;
+    --moss:#6d2430;
+    --moss-dark:#4c1620;
+    --rust:#8a3540;
+    --line:#d6d5d1;
+    --muted:#6d6c68;
+  }
+  *{box-sizing:border-box;}
+  html{ color-scheme: light; }
+  body{
+    margin:0;
+    background:var(--stone);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .progress-track{
+    position:sticky; top:0; left:0; right:0;
+    height:4px;
+    background:var(--line);
+    z-index:10;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--line), var(--moss));
+    transition:width .5s cubic-bezier(.4,0,.2,1);
+  }
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+    padding:36px 22px 60px;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(28px, 6.5vw, 38px);
+    line-height:1.08;
+    margin:0 0 14px;
+  }
+  .sub{
+    font-size:15px;
+    line-height:1.55;
+    color:var(--muted);
+    max-width:48ch;
+    margin:0 0 32px;
+  }
+  form{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:8px 22px 30px;
+  }
+  .q{
+    padding-top:26px;
+    margin-bottom:6px;
+    border-top:1px solid var(--line);
+  }
+  .q:first-child{ border-top:none; }
+  .q-label{
+    font-size:15px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:4px;
+    line-height:1.4;
+  }
+  .q-helper{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:14px;
+    line-height:1.5;
+  }
+  .req{ color:var(--rust); }
+
+  .opt-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .opt-list input{ position:absolute; opacity:0; pointer-events:none; }
+  .opt-list label.opt-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:1.4px solid var(--line);
+    border-radius:4px;
+    padding:12px 14px;
+    cursor:pointer;
+    transition:all .15s ease;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .opt-list label.opt-row .letter{
+    flex:0 0 auto;
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    border:1.4px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces', serif;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
+    transition:all .15s ease;
+  }
+  .opt-list input:checked + label.opt-row{
+    background:var(--moss);
+    border-color:var(--moss);
+    color:#fff;
+  }
+  .opt-list input:checked + label.opt-row .letter{
+    background:#fff;
+    border-color:#fff;
+    color:var(--moss);
+  }
+
+  .scale-row{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+  }
+  .scale-row input{ position:absolute; opacity:0; pointer-events:none; }
+  .scale-row label{
+    width:34px;
+    height:34px;
+    border:1.4px solid var(--line);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .scale-row input:checked + label{
+    background:var(--moss);
+    border-color:var(--moss);
+    color:#fff;
+  }
+  .scale-caption{
+    display:flex;
+    justify-content:space-between;
+    font-size:11.5px;
+    color:var(--muted);
+    margin:-10px 0 18px;
+  }
+
+  input[type=text], input[type=email], input[type=tel], textarea{
+    width:100%;
+    border:none;
+    border-bottom:1.5px solid var(--line);
+    background:var(--card);
+    padding:9px 2px;
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .2s ease;
+    color-scheme: light;
+    margin-bottom:18px;
+  }
+  textarea{ resize:vertical; min-height:56px; line-height:1.5; }
+  input:focus, textarea:focus{ border-bottom-color:var(--moss); }
+
+  button[type=submit]{
+    margin-top:22px;
+    width:100%;
+    background:var(--ink);
+    color:var(--stone);
+    border:none;
+    padding:15px 18px;
+    font-family:'Work Sans', sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  button[type=submit]:hover{ background:var(--moss-dark); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, .opt-list label.opt-row:focus-within, .scale-row label:focus-within{
+    outline:2px solid var(--moss);
+    outline-offset:2px;
+  }
+  .privacy-note{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:16px;
+    line-height:1.5;
+  }
+  .success{
+    display:none;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:4px solid var(--moss);
+    padding:26px 22px;
+  }
+  .success h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:22px;
+    margin:0 0 8px;
+  }
+  .success p{
+    font-size:14.5px;
+    color:var(--muted);
+    line-height:1.55;
+    margin:0;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="wrap">
+  <div class="eyebrow">Application</div>
+  <h1>Let's see if<br>we're a fit.</h1>
+  <p class="sub">A few quick questions so I can put together an offer that actually fits your situation — not a generic package.</p>
+
+  <form id="quizForm">
+
+    <div class="q">
+      <div class="q-label">What's your age range? <span class="req">*</span></div>
+      <div class="opt-list" data-name="ageRange">
+        <input type="radio" id="age1" name="ageRange" value="Under 18" required><label class="opt-row" for="age1"><span class="letter">A</span>Under 18</label>
+        <input type="radio" id="age2" name="ageRange" value="18-21"><label class="opt-row" for="age2"><span class="letter">B</span>18–21</label>
+        <input type="radio" id="age3" name="ageRange" value="22-25"><label class="opt-row" for="age3"><span class="letter">C</span>22–25</label>
+        <input type="radio" id="age4" name="ageRange" value="26-29"><label class="opt-row" for="age4"><span class="letter">D</span>26–29</label>
+        <input type="radio" id="age5" name="ageRange" value="30+"><label class="opt-row" for="age5"><span class="letter">E</span>30+</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-label">What's the main thing you want to work on? <span class="req">*</span></div>
+      <div class="opt-list" data-name="goal">
+        <input type="radio" id="goal1" name="goal" value="Lose body fat" required><label class="opt-row" for="goal1"><span class="letter">A</span>Lose body fat</label>
+        <input type="radio" id="goal2" name="goal" value="Build muscle"><label class="opt-row" for="goal2"><span class="letter">B</span>Build muscle</label>
+        <input type="radio" id="goal3" name="goal" value="Body recomposition"><label class="opt-row" for="goal3"><span class="letter">C</span>Recomp</label>
+        <input type="radio" id="goal4" name="goal" value="Strength"><label class="opt-row" for="goal4"><span class="letter">D</span>Strength</label>
+        <input type="radio" id="goal5" name="goal" value="Quality of life / general health"><label class="opt-row" for="goal5"><span class="letter">E</span>Quality of life</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-label">On a scale from 1–10, how important is achieving this goal to you? <span class="req">*</span></div>
+      <div class="scale-row" id="importanceRow">
+        <!-- generated by JS -->
+      </div>
+      <div class="scale-caption"><span>Not urgent</span><span>Extremely important</span></div>
+    </div>
+
+    <div class="q">
+      <div class="q-label">What's your motivation to start now? <span class="req">*</span></div>
+      <div class="q-helper">A specific event, a health scare, hitting a breaking point — whatever's true for you.</div>
+      <textarea id="motivation" name="motivation" required></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-label">What's your profession? <span class="req">*</span></div>
+      <div class="q-helper">Helps me build a program around your actual schedule and physical demands. Students get 15% off any package.</div>
+      <div class="opt-list" data-name="profession">
+        <input type="radio" id="prof1" name="profession" value="Student" required><label class="opt-row" for="prof1"><span class="letter">A</span>Student</label>
+        <input type="radio" id="prof2" name="profession" value="Skilled trade (electrician, plumber, HVAC)"><label class="opt-row" for="prof2"><span class="letter">B</span>Skilled trade (electrician, plumber, HVAC)</label>
+        <input type="radio" id="prof3" name="profession" value="Doctor, lawyer, engineer"><label class="opt-row" for="prof3"><span class="letter">C</span>Doctor, lawyer, engineer</label>
+        <input type="radio" id="prof4" name="profession" value="Other healthcare"><label class="opt-row" for="prof4"><span class="letter">D</span>Other healthcare</label>
+        <input type="radio" id="prof5" name="profession" value="Military"><label class="opt-row" for="prof5"><span class="letter">E</span>Military</label>
+        <input type="radio" id="prof6" name="profession" value="Transportation"><label class="opt-row" for="prof6"><span class="letter">F</span>Transportation</label>
+        <input type="radio" id="prof7" name="profession" value="Teacher"><label class="opt-row" for="prof7"><span class="letter">G</span>Teacher</label>
+        <input type="radio" id="prof8" name="profession" value="Restaurant"><label class="opt-row" for="prof8"><span class="letter">H</span>Restaurant</label>
+        <input type="radio" id="prof9" name="profession" value="Retail"><label class="opt-row" for="prof9"><span class="letter">I</span>Retail</label>
+        <input type="radio" id="prof10" name="profession" value="Customer service"><label class="opt-row" for="prof10"><span class="letter">J</span>Customer service</label>
+        <input type="radio" id="prof11" name="profession" value="Other"><label class="opt-row" for="prof11"><span class="letter">K</span>Other</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-label">This is a real coaching relationship — it takes consistent effort and a financial investment. Are you ready to commit to both right now? <span class="req">*</span></div>
+      <div class="opt-list" data-name="readiness">
+        <input type="radio" id="ready1" name="readiness" value="Yes" required><label class="opt-row" for="ready1"><span class="letter">A</span>Yes</label>
+        <input type="radio" id="ready2" name="readiness" value="I'm not sure yet"><label class="opt-row" for="ready2"><span class="letter">B</span>I'm not sure yet</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-label">What time zone are you in? <span class="req">*</span></div>
+      <div class="opt-list" data-name="timezone">
+        <input type="radio" id="tz1" name="timezone" value="Eastern" required><label class="opt-row" for="tz1"><span class="letter">A</span>Eastern</label>
+        <input type="radio" id="tz2" name="timezone" value="Central"><label class="opt-row" for="tz2"><span class="letter">B</span>Central</label>
+        <input type="radio" id="tz3" name="timezone" value="Mountain"><label class="opt-row" for="tz3"><span class="letter">C</span>Mountain</label>
+        <input type="radio" id="tz4" name="timezone" value="Pacific"><label class="opt-row" for="tz4"><span class="letter">D</span>Pacific</label>
+        <input type="radio" id="tz5" name="timezone" value="Other"><label class="opt-row" for="tz5"><span class="letter">E</span>Other</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-label">Contact information <span class="req">*</span></div>
+      <input type="text" id="name" name="name" placeholder="Full name" required autocomplete="name">
+      <input type="email" id="email" name="email" placeholder="Email" required autocomplete="email">
+      <input type="tel" id="phone" name="phone" placeholder="Phone" required autocomplete="tel">
+    </div>
+
+    <button type="submit">Submit application</button>
+    <p class="privacy-note">When you submit, I'll personally follow up with next steps. No spam, opt out anytime.</p>
+  </form>
+
+  <div class="success" id="successMsg">
+    <h2>Application received.</h2>
+    <p>I'll review your answers and follow up personally within 24–48 hours with next steps.</p>
+  </div>
+</div>
+
+<script>
+  // Build 1-10 importance scale
+  const importanceRow = document.getElementById('importanceRow');
+  for(let i = 1; i <= 10; i++){
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'importance';
+    input.value = i;
+    input.id = 'imp' + i;
+    if(i === 1) input.required = true;
+    const label = document.createElement('label');
+    label.setAttribute('for', 'imp' + i);
+    label.textContent = i;
+    importanceRow.appendChild(input);
+    importanceRow.appendChild(label);
+  }
+
+  const form = document.getElementById('quizForm');
+  const progressFill = document.getElementById('progressFill');
+  const requiredNames = Array.from(new Set(
+    Array.from(form.querySelectorAll('[required]')).map(f => f.name)
+  ));
+
+  function updateProgress(){
+    let filled = 0;
+    requiredNames.forEach(n => {
+      const field = form.querySelector('[name="' + n + '"]');
+      if(!field) return;
+      if(field.type === 'radio'){
+        if(form.querySelector('input[name="' + n + '"]:checked')) filled++;
+      } else if(field.value && field.value.trim() !== ''){
+        filled++;
+      }
+    });
+    progressFill.style.width = Math.min(100, Math.round((filled / requiredNames.length) * 100)) + '%';
+  }
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+
+  // COACH: change this to your real email address (must be confirmed once — see notes)
+  const COACH_EMAIL = "georgeanayaaa1@gmail.com";
+
+  function buildEmailLines(data){
+    return [
+      "New coaching application",
+      "-------------------------",
+      "Age range: " + (data.get('ageRange') || ''),
+      "Goal: " + (data.get('goal') || ''),
+      "Importance (1-10): " + (data.get('importance') || ''),
+      "Motivation: " + (data.get('motivation') || ''),
+      "Profession: " + (data.get('profession') || ''),
+      "Ready to commit: " + (data.get('readiness') || ''),
+      "Time zone: " + (data.get('timezone') || ''),
+      "Name: " + (data.get('name') || ''),
+      "Email: " + (data.get('email') || ''),
+      "Phone: " + (data.get('phone') || '')
+    ];
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = new FormData(form);
+    data.append('_subject', 'New Coaching Application — ' + (data.get('name') || 'New Lead'));
+    data.append('_template', 'table');
+    data.append('_captcha', 'false');
+
+    fetch('https://formsubmit.co/ajax/' + COACH_EMAIL, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    })
+    .then(res => {
+      if(!res.ok) throw new Error('Send failed');
+      form.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    })
+    .catch(() => {
+      const subject = encodeURIComponent("Coaching Application — " + (data.get('name') || 'New Lead'));
+      const body = encodeURIComponent(buildEmailLines(data).join('\n'));
+      window.location.href = "mailto:" + COACH_EMAIL + "?subject=" + subject + "&body=" + body;
+      form.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  });
+</script>
+
+</body>
+</html>

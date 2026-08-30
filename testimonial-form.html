@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Your Story — Anaya Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1b1a;
+    --stone:#e9e8e6;
+    --card:#f6f6f4;
+    --moss:#6d2430;
+    --moss-dark:#4c1620;
+    --rust:#8a3540;
+    --line:#d6d5d1;
+    --muted:#6d6c68;
+  }
+  *{box-sizing:border-box;}
+  html{ color-scheme: light; }
+  body{
+    margin:0;
+    background:var(--stone);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .progress-track{
+    position:sticky; top:0; left:0; right:0;
+    height:4px;
+    background:var(--line);
+    z-index:10;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--line), var(--moss));
+    transition:width .5s cubic-bezier(.4,0,.2,1);
+  }
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+    padding:36px 22px 60px;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(28px, 6.5vw, 38px);
+    line-height:1.08;
+    margin:0 0 14px;
+  }
+  .sub{
+    font-size:15px;
+    line-height:1.55;
+    color:var(--muted);
+    max-width:48ch;
+    margin:0 0 32px;
+  }
+  form{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:8px 22px 30px;
+  }
+  .q{
+    padding-top:24px;
+    margin-bottom:4px;
+    border-top:1px solid var(--line);
+  }
+  .q:first-child{ border-top:none; }
+  .q-label{
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:4px;
+    line-height:1.4;
+  }
+  .q-helper{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:12px;
+    line-height:1.5;
+  }
+  .req{ color:var(--rust); }
+  .opt{ color:var(--muted); font-weight:400; font-size:12px; }
+
+  input[type=text], input[type=email], textarea{
+    width:100%;
+    border:none;
+    border-bottom:1.5px solid var(--line);
+    background:var(--card);
+    padding:9px 2px;
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .2s ease;
+    color-scheme: light;
+    margin-bottom:16px;
+  }
+  textarea{ resize:vertical; min-height:70px; line-height:1.5; }
+  input:focus, textarea:focus{ border-bottom-color:var(--moss); }
+
+  .opt-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .opt-list input{ position:absolute; opacity:0; pointer-events:none; }
+  .opt-list label.opt-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:1.4px solid var(--line);
+    border-radius:4px;
+    padding:11px 14px;
+    cursor:pointer;
+    transition:all .15s ease;
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .opt-list input:checked + label.opt-row{
+    background:var(--moss);
+    border-color:var(--moss);
+    color:#fff;
+  }
+
+  .file-drop{
+    border:1.6px dashed var(--line);
+    border-radius:4px;
+    padding:22px 16px;
+    text-align:center;
+    margin-bottom:6px;
+    background:#fff;
+    position:relative;
+  }
+  .file-drop input[type=file]{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    cursor:pointer;
+    width:100%;
+    height:100%;
+  }
+  .file-drop-label{
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--moss);
+  }
+  .file-drop-sub{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  .file-note{
+    font-size:11.5px;
+    color:var(--muted);
+    margin-bottom:16px;
+  }
+
+  button[type=submit]{
+    margin-top:22px;
+    width:100%;
+    background:var(--ink);
+    color:var(--stone);
+    border:none;
+    padding:15px 18px;
+    font-family:'Work Sans', sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  button[type=submit]:hover{ background:var(--moss-dark); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, .opt-list label.opt-row:focus-within{
+    outline:2px solid var(--moss);
+    outline-offset:2px;
+  }
+  .foot-note{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:16px;
+    line-height:1.5;
+  }
+  .success{
+    display:none;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:4px solid var(--moss);
+    padding:26px 22px;
+  }
+  .success h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:22px;
+    margin:0 0 8px;
+  }
+  .success p{
+    font-size:14.5px;
+    color:var(--muted);
+    line-height:1.55;
+    margin:0;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="wrap">
+  <div class="eyebrow">Client Story</div>
+  <h1>Tell your story.<br>It might help<br>someone else start.</h1>
+  <p class="sub">Takes 2 minutes. Your words (and progress if you're open to sharing) could be exactly what someone else needs to see to finally start.</p>
+
+  <form id="testimonialForm" enctype="multipart/form-data">
+
+    <div class="q">
+      <div class="q-label">Your name <span class="req">*</span></div>
+      <div class="q-helper">For my records — how you'd like to be credited is a separate question below.</div>
+      <input type="text" id="fullName" name="fullName" required>
+    </div>
+
+    <div class="q">
+      <div class="q-label">How should I credit you if I share this? <span class="req">*</span></div>
+      <div class="opt-list">
+        <input type="radio" id="credit1" name="creditPreference" value="Full name" required><label class="opt-row" for="credit1">Use my full name</label>
+        <input type="radio" id="credit2" name="creditPreference" value="First name only"><label class="opt-row" for="credit2">First name only</label>
+        <input type="radio" id="credit3" name="creditPreference" value="Initials only"><label class="opt-row" for="credit3">Initials only</label>
+        <input type="radio" id="credit4" name="creditPreference" value="Keep anonymous"><label class="opt-row" for="credit4">Keep me anonymous</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-label">What changed for you — physically and in daily life? <span class="req">*</span></div>
+      <div class="q-helper">Be specific if you can. "Lost 20lbs and finally feel confident at the beach" lands a lot better than "great coach."</div>
+      <textarea id="story" name="story" required placeholder="What was life like before, and what's different now?"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-label">Any specific numbers you're comfortable sharing? <span class="opt">(optional)</span></div>
+      <div class="q-helper">Weight lost/gained, strength PRs, months worked together, etc.</div>
+      <input type="text" id="numbers" name="numbers" placeholder="e.g. down 20lbs in 4 months, added 60lbs to my squat">
+    </div>
+
+    <div class="q">
+      <div class="q-label">In one sentence — what would you tell someone thinking about coaching with me? <span class="opt">(optional)</span></div>
+      <input type="text" id="quote" name="quote" placeholder="Your one-liner">
+    </div>
+
+    <div class="q">
+      <div class="q-label">Can I use progress photos of you publicly? <span class="req">*</span></div>
+      <div class="opt-list">
+        <input type="radio" id="photoConsent1" name="photoConsent" value="Yes, you can use my photos" required><label class="opt-row" for="photoConsent1">Yes, you can use my photos</label>
+        <input type="radio" id="photoConsent2" name="photoConsent" value="No, please don't use my photos"><label class="opt-row" for="photoConsent2">No, please don't use my photos</label>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-label">Upload photos <span class="opt">(optional — only if you said yes above)</span></div>
+      <div class="file-drop">
+        <input type="file" id="photos" name="photos" accept="image/*" multiple>
+        <div class="file-drop-label">Tap to choose photos</div>
+        <div class="file-drop-sub">Before/after or progress shots welcome</div>
+      </div>
+      <div class="file-note">Up to 10MB total across all photos.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-label">Email <span class="opt">(optional, in case I want to follow up)</span></div>
+      <input type="email" id="email" name="email">
+    </div>
+
+    <button type="submit">Submit my story</button>
+    <p class="foot-note">Thank you for trusting me with your transformation — and for helping the next person take the first step.</p>
+  </form>
+
+  <div class="success" id="successMsg">
+    <h2>Thank you — really.</h2>
+    <p>This means a lot, and it'll genuinely help someone else decide to start. I'll be in touch if I have any questions.</p>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('testimonialForm');
+  const progressFill = document.getElementById('progressFill');
+  const requiredNames = Array.from(new Set(
+    Array.from(form.querySelectorAll('[required]')).map(f => f.name)
+  ));
+
+  function updateProgress(){
+    let filled = 0;
+    requiredNames.forEach(n => {
+      const field = form.querySelector('[name="' + n + '"]');
+      if(!field) return;
+      if(field.type === 'radio'){
+        if(form.querySelector('input[name="' + n + '"]:checked')) filled++;
+      } else if(field.value && field.value.trim() !== ''){
+        filled++;
+      }
+    });
+    progressFill.style.width = Math.min(100, Math.round((filled / requiredNames.length) * 100)) + '%';
+  }
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+
+  const fileInput = document.getElementById('photos');
+  const fileLabel = document.querySelector('.file-drop-label');
+  fileInput.addEventListener('change', function(){
+    if(fileInput.files.length > 0){
+      fileLabel.textContent = fileInput.files.length + ' photo(s) selected';
+    } else {
+      fileLabel.textContent = 'Tap to choose photos';
+    }
+  });
+
+  // COACH: change this to your real email address (must be confirmed once)
+  const COACH_EMAIL = "georgeanayaaa1@gmail.com";
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = new FormData(form);
+    data.append('_subject', 'New Testimonial — ' + (data.get('fullName') || 'Client'));
+    data.append('_template', 'table');
+    data.append('_captcha', 'false');
+
+    const submitBtn = form.querySelector('button[type=submit]');
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    fetch('https://formsubmit.co/ajax/' + COACH_EMAIL, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    })
+    .then(res => {
+      if(!res.ok) throw new Error('Send failed');
+      form.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    })
+    .catch(() => {
+      alert("Something went wrong sending this — mind trying again, or texting me your story directly?");
+      submitBtn.textContent = 'Submit my story';
+      submitBtn.disabled = false;
+    });
+  });
+</script>
+
+</body>
+</html>
