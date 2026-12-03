@@ -227,7 +227,11 @@
   <h1>Tell your story.<br>It might help<br>someone else start.</h1>
   <p class="sub">Takes 2 minutes. Your words (and progress if you're open to sharing) could be exactly what someone else needs to see to finally start.</p>
 
-  <form id="testimonialForm" enctype="multipart/form-data">
+  <form id="testimonialForm" action="https://formsubmit.co/georgeanayaaa1@gmail.com" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="New Testimonial">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://georgeanaya1.github.io/anaya-coaching/testimonial-form.html?sent=1">
 
     <div class="q">
       <div class="q-label">Your name <span class="req">*</span></div>
@@ -328,35 +332,15 @@
     }
   });
 
-  // COACH: change this to your real email address (must be confirmed once)
-  const COACH_EMAIL = "georgeanayaaa1@gmail.com";
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    const data = new FormData(form);
-    data.append('_subject', 'New Testimonial — ' + (data.get('fullName') || 'Client'));
-    data.append('_template', 'table');
-    data.append('_captcha', 'false');
-
-    const submitBtn = form.querySelector('button[type=submit]');
-    submitBtn.textContent = 'Sending...';
-    submitBtn.disabled = true;
-
-    fetch('https://formsubmit.co/ajax/' + COACH_EMAIL, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: data
-    })
-    .then(res => {
-      if(!res.ok) throw new Error('Send failed');
-      form.style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
-    })
-    .catch(() => {
-      alert("Something went wrong sending this — mind trying again, or texting me your story directly?");
-      submitBtn.textContent = 'Submit my story';
-      submitBtn.disabled = false;
-    });
+  // Show the thank-you message after FormSubmit redirects back here
+  if(new URLSearchParams(location.search).get('sent') === '1'){
+    form.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+  form.addEventListener('submit', function(){
+    const btn = form.querySelector('button[type=submit]');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
   });
 </script>
 
